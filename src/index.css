@@ -1,0 +1,151 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-canvas: #F5F4FA;
+  --bg-surface-pure: #FFFFFF;
+  --grad-lavender: #DDD6FE;
+  --grad-teal: #CCFBF1;
+  --grad-cyan: #CFFAFE;
+  --grad-amber: #FEF3C7;
+  --glass-bg: rgba(255, 255, 255, 0.84);
+  --glass-border-inner: rgba(255, 255, 255, 0.95);
+  --glass-border-outer: rgba(99, 102, 241, 0.16);
+  --glass-blur: 18px;
+  --shadow-glass: 0 12px 32px -8px rgba(30, 27, 75, 0.08), 0 2px 6px -1px rgba(30, 27, 75, 0.04);
+  --text-primary: #1E1B4B;
+  --text-secondary: #334155;
+  --text-muted: #475569;
+  --accent-primary: #4F46E5;
+  --accent-safe: #059669;
+  --accent-warn: #B45309;
+  --accent-flag: #DC2626;
+  --radius-card: 1.25rem;
+  --radius-pill: 9999px;
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-family: var(--font-sans);
+  color: var(--text-primary);
+  background-color: var(--bg-canvas);
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  overflow-x: hidden;
+}
+
+.glass-panel {
+  background: var(--glass-bg);
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  border: 1px solid var(--glass-border-outer);
+  box-shadow:
+    inset 0 1px 0 0 var(--glass-border-inner),
+    var(--shadow-glass);
+  border-radius: var(--radius-card);
+}
+
+.glass-pill {
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  border: 1px solid var(--glass-border-outer);
+  box-shadow:
+    inset 0 1px 0 0 var(--glass-border-inner),
+    0 6px 20px -6px rgba(30, 27, 75, 0.09);
+  border-radius: var(--radius-pill);
+}
+
+@supports not (backdrop-filter: blur(18px)) {
+  .glass-panel,
+  .glass-pill {
+    background: rgba(255, 255, 255, 0.96);
+  }
+}
+
+.iridescent-cta {
+  background: linear-gradient(135deg, #4F46E5 0%, #6366F1 55%, #0D9488 100%);
+  color: #FFFFFF;
+  box-shadow: 0 10px 24px -6px rgba(79, 70, 229, 0.42);
+  transition: transform 180ms ease, box-shadow 180ms ease, filter 180ms ease;
+}
+
+.iridescent-cta:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 14px 28px -6px rgba(79, 70, 229, 0.5);
+  filter: brightness(1.04);
+}
+
+.iridescent-cta:focus-visible,
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--accent-primary);
+  outline-offset: 2px;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog::backdrop {
+  background: rgba(30, 27, 75, 0.24);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 14mm;
+  }
+
+  * {
+    print-color-adjust: exact !important;
+    -webkit-print-color-adjust: exact !important;
+  }
+
+  body {
+    background: #FFFFFF !important;
+    color: #1E1B4B !important;
+  }
+
+  .print-hide,
+  canvas[data-fluid-canvas='true'] {
+    display: none !important;
+  }
+
+  .glass-panel,
+  .glass-pill {
+    background: #FFFFFF !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    box-shadow: none !important;
+    border: 1px solid #CBD5E1 !important;
+  }
+
+  .print-avoid-break {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+}
